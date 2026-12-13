@@ -6,7 +6,7 @@ import { Symbol, SymbolGlow } from "@/components/Symbol";
 import { HeroConstruction } from "@/components/HeroConstruction";
 import { ArrowLink } from "@/components/ArrowLink";
 import { brandKeywords, company, process as buildSteps } from "@/data/company";
-import { services } from "@/data/services";
+import { homeProducts } from "@/data/services";
 
 export default function HomePage() {
   return (
@@ -70,11 +70,11 @@ export default function HomePage() {
             <SectionHead
               eyebrow="Selected Products"
               title="만들어 운영하고 있는 것들"
-              meta={`${services.length} products`}
+              meta={`${homeProducts.length} products`}
             />
 
             <div className="mt-12">
-              <ProductGrid services={services} />
+              <ProductGrid services={homeProducts} />
             </div>
           </div>
         </Container>

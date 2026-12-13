@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import type { Service } from "@/data/services";
+import type { HomeProduct } from "@/data/services";
 import { platformsText } from "@/data/services";
 import { getProductVisual } from "./products";
 import { StatusBadge } from "./StatusBadge";
@@ -16,7 +16,7 @@ import { StatusBadge } from "./StatusBadge";
 
 const statusRank = { live: 0, beta: 1, preparing: 2 } as const;
 
-function isFeatured(service: Service) {
+function isFeatured(service: HomeProduct) {
   return (
     service.status === "live" ||
     Boolean(service.image) ||
@@ -24,7 +24,7 @@ function isFeatured(service: Service) {
   );
 }
 
-export function ProductGrid({ services }: { services: Service[] }) {
+export function ProductGrid({ services }: { services: HomeProduct[] }) {
   const ordered = [...services].sort(
     (a, b) => statusRank[a.status] - statusRank[b.status],
   );
@@ -39,7 +39,7 @@ export function ProductGrid({ services }: { services: Service[] }) {
   );
 }
 
-function ProductTile({ service }: { service: Service }) {
+function ProductTile({ service }: { service: HomeProduct }) {
   const featured = isFeatured(service);
 
   return (
@@ -100,7 +100,7 @@ function ProductTile({ service }: { service: Service }) {
  * 제품 비주얼 → 대표 이미지 → 제품 컬러 필드 순으로 씁니다.
  * 비주얼은 자기 비율을 직접 들고 있어서 폭만 넘겨받습니다.
  */
-function FeaturedVisual({ service }: { service: Service }) {
+function FeaturedVisual({ service }: { service: HomeProduct }) {
   const Visual = getProductVisual(service.slug);
 
   if (Visual) return <Visual />;
@@ -163,7 +163,7 @@ const nextLgSpan = {
   4: "lg:col-span-4",
 } as const;
 
-function NextTile({ services }: { services: Service[] }) {
+function NextTile({ services }: { services: HomeProduct[] }) {
   const featured = services.filter(isFeatured).length;
   const rest = services.length - featured;
   const lgUsed = (featured * 4 + rest * 2) % 6;
