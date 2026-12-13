@@ -6,7 +6,7 @@
 
 export type ServiceStatus = "live" | "beta" | "preparing";
 
-export type Platform = "ios" | "android" | "web";
+export type Platform = "ios" | "android" | "web" | "api";
 
 export type Service = {
   slug: string;
@@ -48,6 +48,19 @@ export type Service = {
   /** 제품 전용 고객지원 경로. 스토어의 Support URL 로 제출하는 주소입니다. */
   supportPath?: string;
 };
+
+export type HomeProduct = Pick<
+  Service,
+  | "slug"
+  | "name"
+  | "wordmark"
+  | "summary"
+  | "platforms"
+  | "platformStatus"
+  | "status"
+  | "accent"
+  | "image"
+>;
 
 export const services: Service[] = [
   {
@@ -204,6 +217,20 @@ export const services: Service[] = [
   },
 ];
 
+const creatorStudio: HomeProduct = {
+  slug: "joy-creator",
+  name: "Creator Studio",
+  wordmark: "JOY-CREATOR",
+  summary: "준비한 콘텐츠를 채널에 예약 게시하는 도구입니다.",
+  platforms: ["api"],
+  status: "preparing",
+  accent: { light: "#236650", dark: "#83C7AE" },
+};
+
+export const homeProducts = services.map((service) =>
+  service.slug === "cinegauge" ? creatorStudio : service,
+);
+
 /** 서비스의 공유 카드 이미지 = 대표 이미지. 없으면 undefined — 호출부가 회사 이미지로 대체합니다. */
 export function serviceShareImage(service: Service) {
   if (!service.image) return undefined;
@@ -225,10 +252,13 @@ export const platformLabel: Record<Platform, string> = {
   ios: "iOS",
   android: "Android",
   web: "Web",
+  api: "API",
 };
 
 /** 카드 · 상세 상단의 플랫폼 표기. 출시 시점이 다른 플랫폼에는 상태를 붙입니다. */
-export function platformsText(service: Service): string {
+export function platformsText(
+  service: Pick<Service, "platforms" | "platformStatus" | "status">,
+): string {
   return service.platforms
     .map((platform) => {
       const status = service.platformStatus?.[platform];
