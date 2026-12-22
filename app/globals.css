@@ -321,7 +321,9 @@
   font-weight: 600;
 }
 
-.legal-prose p + p {
+.legal-prose p + p,
+.legal-prose ul + p,
+.legal-prose ol + p {
   margin-top: 0.85rem;
 }
 

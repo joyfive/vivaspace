@@ -15,6 +15,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/services/then/support", priority: 0.5 },
     { path: "/services/then/privacy", priority: 0.4 },
     { path: "/services/then/privacy?lan=en", priority: 0.4 },
+    { path: "/services/jewel-tea-house/privacy", priority: 0.4 },
+    { path: "/services/jewel-tea-house/privacy?lan=en", priority: 0.4 },
+    { path: "/services/jewel-tea-house/terms", priority: 0.4 },
+    { path: "/services/jewel-tea-house/terms?lan=en", priority: 0.4 },
   ];
 
   return [

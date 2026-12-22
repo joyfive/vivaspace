@@ -27,6 +27,7 @@ app/
 ├── services/[slug]/page.tsx  서비스 상세 (동적 라우트)
 ├── services/then/support/    Then 고객지원 (스토어 Support URL)
 ├── services/then/privacy/    Then 개인정보처리방침 (?lan=ko · ?lan=en)
+├── services/jewel-tea-house/ 게임 개인정보처리방침 · 이용약관 (?lan=ko · ?lan=en)
 ├── contact/page.tsx          문의
 ├── privacy/page.tsx          개인정보처리방침
 ├── terms/page.tsx            이용약관
@@ -39,7 +40,7 @@ data/
 └── services.ts               서비스 메타데이터 (단일 소스)
 
 data/prose.ts                 긴 본문의 블록 타입 (방침 · 고객지원 공용)
-data/legal/then-privacy.ts    Then 방침 본문 (국문 · 영문)
+data/legal/                   제품별 방침 · 약관 본문 (국문 · 영문)
 data/support/then-support.ts  Then 고객지원 본문
 lib/brand-image.ts            ImageResponse 용 심볼 · 브랜드 상수
 lib/seo.ts                    공유 카드 이미지 (전 페이지 공용)
@@ -74,6 +75,8 @@ public/symbol-256.png         심볼 (파비콘 용)
   contactEmail: "support@example.app",  // 생략하면 회사 대표 이메일 사용
   supportPath: "/services/newapp/support",   // 있으면 Contact 섹션에 링크가 붙습니다
   privacyPath: "/services/newapp/privacy",   // 있으면 Legal 섹션이 붙습니다
+  termsPath: "/services/newapp/terms",       // 있으면 Legal 섹션에 함께 나옵니다
+  screens: [{ src: "...", alt: "...", caption: "...", width: 780, height: 1688 }],
 }
 ```
 
@@ -132,15 +135,18 @@ Available on 섹션에 버튼으로 나옵니다. 하나도 없으면 "출시 �
 | --- | --- | --- |
 | Then | 고객지원 | `/services/then/support` |
 | Then | 개인정보처리방침 | `/services/then/privacy` (국문) · `?lan=en` (영문) |
+| Jewel Tea House | 개인정보처리방침 | `/services/jewel-tea-house/privacy` (국문) · `?lan=en` (영문) |
+| Jewel Tea House | 이용약관 | `/services/jewel-tea-house/terms` (국문) · `?lan=en` (영문) |
 
 방침 본문은 `data/legal/`에 국문 · 영문을 나란히 두고, 쿼리(`?lan=`)로
-전환합니다. 쿼리를 읽으므로 이 라우트만 정적 생성이 아니라 요청 시 서버
+전환합니다. 레이아웃 · 언어 전환 · 메타데이터는 `components/PolicyPage.tsx`
+하나가 맡고, 라우트 파일은 문서와 경로만 넘깁니다. 쿼리를 읽으므로 이 라우트들만 정적 생성이 아니라 요청 시 서버
 렌더입니다. `lan` 값이 없거나 알 수 없는 값이면 국문으로 떨어집니다.
 고객지원 본문은 `data/support/`에 있고 국문 한 가지라 정적으로 생성됩니다.
 
 두 본문 모두 `data/prose.ts`의 블록(`p` · `ul` · `ol`)으로 씁니다. 백틱으로
 감싼 부분(`` `없음` ``)은 앱 안의 UI 값으로, 그대로 적힌 이메일 주소는
-`mailto` 링크로 자동 렌더됩니다. 렌더는 `components/ProseBlocks.tsx` 하나가
+`mailto` 링크로, https 주소는 외부 링크로 자동 렌더됩니다. 렌더는 `components/ProseBlocks.tsx` 하나가
 맡습니다.
 
 고객지원 페이지의 자주 묻는 질문은 `FAQPage` 구조화 데이터로도 함께 나갑니다.

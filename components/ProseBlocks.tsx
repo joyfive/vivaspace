@@ -3,12 +3,21 @@ import type { Block } from "@/data/prose";
 
 /**
  * 백틱으로 감싼 부분은 앱 안의 UI 값(`없음` 등)이므로 code 로,
- * 본문에 그대로 적힌 이메일 주소는 mailto 링크로 바꿔 렌더합니다.
+ * 본문에 그대로 적힌 이메일 주소는 mailto 링크로, https 주소는 외부 링크로
+ * 바꿔 렌더합니다.
  */
 export function inline(text: string, email?: string): ReactNode[] {
-  return text.split(/(`[^`]+`)/g).flatMap((part, index) => {
+  return text.split(/(`[^`]+`|https:\/\/[^\s()]+)/g).flatMap((part, index) => {
     if (part.startsWith("`") && part.endsWith("`")) {
       return <code key={index}>{part.slice(1, -1)}</code>;
+    }
+
+    if (part.startsWith("https://")) {
+      return (
+        <a key={index} href={part} target="_blank" rel="noopener noreferrer">
+          {part}
+        </a>
+      );
     }
 
     if (!email || !part.includes(email)) return part;
