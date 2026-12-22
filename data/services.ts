@@ -22,6 +22,8 @@ export type Service = {
   about: string;
   features: { title: string; description: string }[];
   platforms: Platform[];
+  /** 구조화 데이터의 앱 분류. 생략하면 UtilitiesApplication 입니다. */
+  category?: "UtilitiesApplication" | "GameApplication";
   /** 서비스 전체 상태 — 한 플랫폼이라도 출시되면 live 입니다. */
   status: ServiceStatus;
   /** 플랫폼마다 출시 시점이 다를 때, status 와 다른 플랫폼만 적습니다. */
@@ -39,12 +41,22 @@ export type Service = {
    * 1200×630 비율에 맞춰 넣어주세요.
    */
   image?: { src: string; alt: string; width: number; height: number };
+  /** 실제 앱 화면 — 있으면 상세 페이지에 Screens 섹션이 붙습니다. 세로 캡처 기준입니다. */
+  screens?: {
+    src: string;
+    alt: string;
+    caption: string;
+    width: number;
+    height: number;
+  }[];
   /** 카톡 · SNS 에 뿌리는 공유 랜딩 경로. 스토어 링크 대신 이 주소를 공유합니다. */
   sharePath?: string;
   /** 서비스 전용 문의 이메일. 없으면 회사 대표 이메일을 사용합니다. */
   contactEmail?: string;
   /** 제품 전용 개인정보처리방침 경로. 있으면 상세 페이지에 Legal 섹션이 붙습니다. */
   privacyPath?: string;
+  /** 제품 전용 이용약관 경로. privacyPath 와 함께 Legal 섹션에 나옵니다. */
+  termsPath?: string;
   /** 제품 전용 고객지원 경로. 스토어의 Support URL 로 제출하는 주소입니다. */
   supportPath?: string;
 };
@@ -147,6 +159,87 @@ export const services: Service[] = [
     privacyPath: "/services/then/privacy",
     supportPath: "/services/then/support",
     contactEmail: "then@vivaspace.co.kr",
+  },
+  {
+    slug: "jewel-tea-house",
+    name: "Jewel Tea House",
+    wordmark: "JEWEL TEA HOUSE",
+    tagline: "보석을 옮겨 그림을 완성하고 티룸을 꾸미는 퍼즐 게임",
+    summary: "보석으로 그림을 완성하고 나만의 티룸을 꾸미는 색 정렬 퍼즐 게임",
+    about:
+      "흩어진 보석을 같은 색 자리로 옮겨 찻잔, 디저트, 꽃 같은 그림을 완성하는 퍼즐 게임입니다. 그림을 완성할 때마다 소품을 받아 나만의 티룸을 꾸밀 수 있습니다. 시간제한이 없어 원하는 속도로 즐길 수 있습니다.",
+    features: [
+      {
+        title: "보석으로 완성하는 그림 500개",
+        description:
+          "보석을 트레이에 잠시 옮겨 두고 제자리를 찾아 주세요. 스테이지마다 새로운 그림이 완성됩니다.",
+      },
+      {
+        title: "나만의 티룸 꾸미기",
+        description:
+          "모은 소품을 테이블, 창가, 찬장에 놓고 완성한 티룸을 사진으로 남깁니다.",
+      },
+      {
+        title: "매일 만나는 오늘의 도안",
+        description:
+          "하루 한 판, 그날의 그림을 완성하며 연속 기록을 이어 갑니다.",
+      },
+      {
+        title: "가입 없이, 오프라인으로",
+        description:
+          "비바스페이스 회원가입 없이 바로 시작합니다. 게임 계정을 연결하면 기록을 백업할 수 있습니다.",
+      },
+    ],
+    platforms: ["android", "ios"],
+    category: "GameApplication",
+    status: "preparing",
+    accent: { light: "#B4524A", dark: "#F0A08F" },
+    links: {},
+    image: {
+      src: "/images/products/jewel-tea-house/jewel-tea-house.jpg",
+      alt: "Jewel Tea House — 보석을 옮겨 그림을 완성하고 나만의 티룸을 꾸며요",
+      width: 2400,
+      height: 1260,
+    },
+    screens: [
+      {
+        src: "/images/products/jewel-tea-house/puzzle.webp",
+        alt: "딸기 밀크티 그림의 보석을 맞추는 퍼즐 화면. 아래 트레이에 분홍 보석 12개가 놓여 있다",
+        caption: "같은 색 자리로 보석 옮기기",
+        width: 780,
+        height: 1688,
+      },
+      {
+        src: "/images/products/jewel-tea-house/complete.webp",
+        alt: "컵케이크 그림을 완성해 Well Done! 문구와 다음 판 버튼이 나온 화면",
+        caption: "그림 완성",
+        width: 780,
+        height: 1688,
+      },
+      {
+        src: "/images/products/jewel-tea-house/tea-room.webp",
+        alt: "꽃병과 주전자, 종이 놓인 티룸 창가 화면",
+        caption: "소품으로 꾸미는 창가",
+        width: 780,
+        height: 1688,
+      },
+      {
+        src: "/images/products/jewel-tea-house/cabinet.webp",
+        alt: "찻잔과 디저트 소품을 진열한 티룸 찬장 화면",
+        caption: "찬장에 모은 소품",
+        width: 780,
+        height: 1688,
+      },
+      {
+        src: "/images/products/jewel-tea-house/collection.webp",
+        alt: "완성한 보석 그림을 액자에 모아 보는 도안 화면",
+        caption: "완성한 도안 모아 보기",
+        width: 780,
+        height: 1688,
+      },
+    ],
+    privacyPath: "/services/jewel-tea-house/privacy",
+    termsPath: "/services/jewel-tea-house/terms",
   },
   {
     slug: "cinegauge",

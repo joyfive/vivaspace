@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/privacy" },
 };
 
-const EFFECTIVE_DATE = "2026년 9월 3일";
+const EFFECTIVE_DATE = "2026년 12월 30일";
 
 export default function PrivacyPage() {
   return (
@@ -98,10 +98,38 @@ export default function PrivacyPage() {
               없이 필요한 조치를 취합니다.
             </p>
 
-            <h2>9. 쿠키 등 자동 수집 장치의 운영</h2>
+            {/* GTM 컨테이너에 분석 · 광고 태그를 게시하기 전에 이 조항부터 고쳐야 합니다. */}
+            <h2>9. 쿠키와 외부 도구</h2>
             <p>
-              본 웹사이트는 이용자를 식별하거나 행태를 추적하기 위한 쿠키, 광고
-              식별자, 제3자 분석 도구를 사용하지 않습니다.
+              본 웹사이트는 이용자를 식별하거나 행태를 추적하기 위한 쿠키와 광고
+              식별자를 사용하지 않습니다.
+            </p>
+            <p>
+              웹사이트 운영을 위해 다음 외부 도구를 불러옵니다. 이때 이용자의
+              브라우저가 각 제공자의 서버에 직접 연결하므로 IP 주소, 브라우저와
+              기기 정보, 접속한 페이지 주소가 제공자에게 전달될 수 있습니다.
+            </p>
+            <ul>
+              <li>
+                Google 태그 관리자(Google LLC): 웹사이트에 쓰는 태그를 관리하는
+                도구입니다. 현재 이 도구에 연결해 사용하는 분석·광고 태그는
+                없습니다.
+              </li>
+              <li>Google Fonts(Google LLC), jsDelivr: 글꼴을 표시합니다.</li>
+            </ul>
+            <p>
+              Google이 정보를 처리하는 방식은{" "}
+              <a
+                href="https://policies.google.com/privacy"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Google 개인정보처리방침
+              </a>
+              에서 확인하실 수 있습니다. 브라우저의 콘텐츠 차단 기능으로 외부
+              도구를 차단해도 웹사이트를 이용하실 수 있습니다. 분석 또는 광고
+              도구를 사용하게 되면 수집 항목과 거부 방법을 본 방침에 먼저
+              안내합니다.
             </p>
 
             <h2>10. 개인정보의 안전성 확보 조치</h2>
@@ -142,6 +170,13 @@ export default function PrivacyPage() {
               본 방침의 내용 추가, 삭제 및 수정이 있을 경우 시행 최소 7일 전부터 본
               페이지를 통해 공지합니다.
             </p>
+            <ul>
+              <li>
+                {EFFECTIVE_DATE} 시행: 웹사이트가 불러오는 외부 도구 안내를 9번
+                항목에 추가했습니다.
+              </li>
+              <li>2026년 9월 3일 시행: 방침을 처음 마련했습니다.</li>
+            </ul>
             <p>
               <strong>시행일: {EFFECTIVE_DATE}</strong>
             </p>

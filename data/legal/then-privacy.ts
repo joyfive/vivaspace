@@ -4,30 +4,13 @@
  * 본문 블록의 표기 규칙은 data/prose.ts 에 있습니다.
  */
 
-import type { Section } from "@/data/prose";
-
-export type Locale = "ko" | "en";
-
-export const locales = ["ko", "en"] as const;
-
-export function resolveLocale(value: string | string[] | undefined): Locale {
-  const raw = Array.isArray(value) ? value[0] : value;
-  return raw === "en" ? "en" : "ko";
-}
-
-export type PolicyDocument = {
-  title: string;
-  effectiveLabel: string;
-  effectiveDate: string;
-  intro: string;
-  sections: Section[];
-  /** 언어 전환 탭에 쓰는 이름 */
-  tabLabel: string;
-};
+import type { Locale, PolicyDocument } from "@/data/legal/types";
 
 export const thenPrivacy: Record<Locale, PolicyDocument> = {
   ko: {
     title: "Then 개인정보처리방침",
+    description:
+      "Then 은 기록을 기기 안에만 저장하는 로컬 전용 앱입니다. 수집 · 전송하는 정보가 없습니다.",
     tabLabel: "국문",
     effectiveLabel: "시행일",
     effectiveDate: "2026년 9월 8일",
@@ -124,6 +107,8 @@ export const thenPrivacy: Record<Locale, PolicyDocument> = {
 
   en: {
     title: "Then Privacy Policy",
+    description:
+      "Then is a local-only app that keeps every record on the device. Nothing is collected or transmitted.",
     tabLabel: "English",
     effectiveLabel: "Effective date",
     effectiveDate: "September 8, 2026",

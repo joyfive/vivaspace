@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLink } from "@/components/ArrowLink";
@@ -72,7 +73,7 @@ export default async function ServicePage({
     operatingSystem: service.platforms
       .map((platform) => platformLabel[platform])
       .join(", "),
-    applicationCategory: "UtilitiesApplication",
+    applicationCategory: service.category ?? "UtilitiesApplication",
     publisher: { "@type": "Organization", name: company.name },
   };
 
@@ -160,6 +161,37 @@ export default async function ServicePage({
             </ol>
           </section>
 
+          {/* Screens — 실제 화면 캡처가 있는 서비스만. 좁은 화면에서는 옆으로 넘깁니다. */}
+          {service.screens && (
+            <section className="mt-24 border-t border-line pt-10">
+              <h2 className="eyebrow">Screens</h2>
+              <ul
+                tabIndex={0}
+                aria-label={`${service.name} 화면`}
+                className="mt-8 flex snap-x gap-4 overflow-x-auto pb-4 lg:gap-5"
+              >
+                {service.screens.map((screen) => (
+                  <li
+                    key={screen.src}
+                    className="w-[62vw] max-w-[15rem] shrink-0 snap-start lg:w-auto lg:max-w-none lg:flex-1 lg:shrink"
+                  >
+                    <Image
+                      src={screen.src}
+                      alt={screen.alt}
+                      width={screen.width}
+                      height={screen.height}
+                      sizes="15rem"
+                      className="h-auto w-full rounded-2xl border border-line"
+                    />
+                    <p className="mt-3 text-sm leading-relaxed text-muted">
+                      {screen.caption}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
           {/* Available on */}
           <section className="mt-24 grid gap-8 border-t border-line pt-10 lg:grid-cols-12">
             <h2 className="eyebrow lg:col-span-3">Available on</h2>
@@ -205,6 +237,13 @@ export default async function ServicePage({
                 <ArrowLink href={service.privacyPath}>
                   {service.name} 개인정보처리방침
                 </ArrowLink>
+                {service.termsPath && (
+                  <div className="mt-4">
+                    <ArrowLink href={service.termsPath}>
+                      {service.name} 이용약관
+                    </ArrowLink>
+                  </div>
+                )}
                 <p className="mt-3 text-sm leading-relaxed text-faint">
                   국문 · 영문으로 제공합니다.
                 </p>
