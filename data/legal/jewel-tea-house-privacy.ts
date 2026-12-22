@@ -43,7 +43,8 @@ export const jewelTeaHousePrivacy: Record<Locale, PolicyDocument> = {
           {
             type: "ul",
             items: [
-              "스테이지 진행 상황과 완성한 도안, ‘오늘의 도안’ 참여 기록",
+              "스테이지 진행 상황과 완성한 도안",
+              "‘오늘의 도안’ 기록: 진행 중인 판, 마지막 완료 날짜, 연속 일수, 스탬프, 이용권",
               "모은 소품, 티룸 배치, 즐겨찾기",
               "언어, 음악, 효과음, 진동 설정",
               "게임 계정을 연결한 경우, 계정이 바뀌었는지 확인하기 위한 게임 계정 식별값",
@@ -56,7 +57,7 @@ export const jewelTeaHousePrivacy: Record<Locale, PolicyDocument> = {
         blocks: [
           {
             type: "p",
-            text: "Android에서는 Google Play 게임즈, iOS에서는 Game Center와 iCloud로 게임 기록을 백업하고 복원합니다. 이때 진행 기록, 소품과 티룸 배치, 저장 시각이 이용자 본인의 Google 또는 Apple 계정에 저장됩니다.",
+            text: "Android에서는 Google Play 게임즈, iOS에서는 Game Center와 iCloud로 게임 기록을 백업하고 복원합니다. 이때 진행 기록, ‘오늘의 도안’ 기록, 소품과 티룸 배치, 저장 시각이 이용자 본인의 Google 또는 Apple 계정에 저장됩니다.",
           },
           {
             type: "p",
@@ -74,7 +75,7 @@ export const jewelTeaHousePrivacy: Record<Locale, PolicyDocument> = {
           {
             type: "ul",
             items: [
-              "이용 분석(Google Analytics for Firebase): 스테이지 시작과 종료, 이동 수, 플레이 시간, 보상 광고 결과, 소품 획득과 배치, 앱 실행과 이용 시간, 기기 기종, 운영체제, 대략적인 지역, 앱 설치별 식별값. 게임 개선에 사용합니다. 광고 식별자는 이 분석에 수집하지 않도록 설정했습니다.",
+              "이용 분석(Google Analytics for Firebase): 스테이지와 ‘오늘의 도안’의 시작과 종료, 판 번호, 이동 수, 플레이 시간, 튜토리얼 단계, 안내 표시 횟수, 전면 광고 표시 여부와 보상 광고 결과, 소품 획득과 배치, 스탬프 카드 열람, 연속 일수, 스탬프와 이용권의 수, 이용권 사용, 앱 실행과 이용 시간, 기기 기종, 운영체제, 대략적인 지역, 앱 설치별 식별값. 게임 개선에 사용합니다. 광고 식별자는 이 분석에 수집하지 않도록 설정했습니다.",
               "오류 확인(Firebase Crashlytics): 오류 내용과 발생 시점의 앱 상태, 기기 기종, 운영체제 버전, 앱 설치별 식별값. 앱이 멈추는 문제를 찾아 고치는 데 사용합니다.",
               "광고(Google AdMob): IP 주소와 이를 통해 추정한 대략적인 위치, 광고 식별자 등 기기 식별자, 광고 조회와 누르기 같은 상호작용, 앱 성능과 진단 정보. 광고 표시, 광고 성과 측정, 부정 이용 방지에 사용합니다.",
             ],
@@ -107,7 +108,15 @@ export const jewelTeaHousePrivacy: Record<Locale, PolicyDocument> = {
         blocks: [
           {
             type: "p",
-            text: "게임 기록의 저장과 백업은 이용자가 요청한 게임 기능을 제공하기 위해 처리합니다. 이용 분석과 오류 확인은 게임을 개선하고 안정적으로 운영하려는 정당한 이익에 근거합니다. 분석이나 광고에 동의가 필요한 지역에서는 이용자의 동의에 근거해 처리합니다.",
+            text: "게임 기록의 저장과 백업은 이용자가 요청한 게임 기능을 제공하기 위해 처리합니다.",
+          },
+          {
+            type: "p",
+            text: "이용 분석은 게임을 개선하려는 정당한 이익에 근거합니다. 다만 유럽 경제 지역, 영국 등 동의가 필요한 지역에서는 이용자가 동의 화면에서 관련 항목에 동의한 경우에만 분석을 시작합니다. 동의하기 전의 게임 이용 기록은 Google로 보내지 않고, 거부하면 버립니다. 이러한 지역에서는 광고도 이용자의 동의에 근거해 처리합니다.",
+          },
+          {
+            type: "p",
+            text: "오류 확인은 앱을 안정적으로 운영하려는 정당한 이익에 근거하며, 분석 동의와 관계없이 앱을 시작할 때부터 동작합니다.",
           },
         ],
       },
@@ -268,7 +277,8 @@ export const jewelTeaHousePrivacy: Record<Locale, PolicyDocument> = {
           {
             type: "ul",
             items: [
-              "Stage progress, completed pictures and daily puzzle records",
+              "Stage progress and completed pictures",
+              "Daily puzzle records: the puzzle in progress, last completion date, streak, stamps and passes",
               "Decorations you have earned, your tea room arrangement and favorites",
               "Language, music, sound effect and vibration settings",
               "If you connect a game account, an identifier for that account, used to check whether the account has changed",
@@ -281,7 +291,7 @@ export const jewelTeaHousePrivacy: Record<Locale, PolicyDocument> = {
         blocks: [
           {
             type: "p",
-            text: "Progress is backed up and restored through Google Play Games on Android, and through Game Center and iCloud on iOS. Your progress, decorations, room arrangement and the time of each save are stored in your own Google or Apple account.",
+            text: "Progress is backed up and restored through Google Play Games on Android, and through Game Center and iCloud on iOS. Your progress, daily puzzle records, decorations, room arrangement and the time of each save are stored in your own Google or Apple account.",
           },
           {
             type: "p",
@@ -299,7 +309,7 @@ export const jewelTeaHousePrivacy: Record<Locale, PolicyDocument> = {
           {
             type: "ul",
             items: [
-              "Usage analytics (Google Analytics for Firebase): stage starts and ends, number of moves, play time, rewarded ad results, decorations earned and placed, app opens and session length, device model, operating system, approximate region and an identifier for the app installation. This is used to improve the game. Analytics is configured not to collect the advertising identifier.",
+              "Usage analytics (Google Analytics for Firebase): starts and ends of stages and daily puzzles, puzzle number, number of moves, play time, tutorial steps, number of hints shown, whether an interstitial ad was shown, rewarded ad results, decorations earned and placed, stamp card views, streak length, number of stamps and passes, pass use, app opens and session length, device model, operating system, approximate region and an identifier for the app installation. This is used to improve the game. Analytics is configured not to collect the advertising identifier.",
               "Crash reports (Firebase Crashlytics): error details and the state of the App at the time, device model, operating system version and an identifier for the app installation. This is used to find and fix crashes.",
               "Ads (Google AdMob): IP address and the approximate location estimated from it, device identifiers such as the advertising identifier, interactions such as ad views and taps, and app performance and diagnostic information. This is used to show ads, measure them and prevent fraud.",
             ],
@@ -332,7 +342,15 @@ export const jewelTeaHousePrivacy: Record<Locale, PolicyDocument> = {
         blocks: [
           {
             type: "p",
-            text: "Game progress is stored and backed up to provide the game features you ask for. Analytics and crash reports rely on our legitimate interest in improving the game and keeping it stable. Where the law requires consent for analytics or ads, we rely on your consent.",
+            text: "Game progress is stored and backed up to provide the game features you ask for.",
+          },
+          {
+            type: "p",
+            text: "Usage analytics relies on our legitimate interest in improving the game. Where consent is required, such as in the European Economic Area and the United Kingdom, analytics starts only if you agree to the relevant items on the consent screen. Gameplay records from before you agree are not sent to Google, and are discarded if you decline. In those regions, ads also rely on your consent.",
+          },
+          {
+            type: "p",
+            text: "Crash reporting relies on our legitimate interest in keeping the App stable. It runs from the time the App starts, regardless of your analytics choice.",
           },
         ],
       },
