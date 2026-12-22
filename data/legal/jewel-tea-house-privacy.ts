@@ -112,7 +112,7 @@ export const jewelTeaHousePrivacy: Record<Locale, PolicyDocument> = {
           },
           {
             type: "p",
-            text: "이용 분석은 게임을 개선하려는 정당한 이익에 근거합니다. 다만 유럽 경제 지역, 영국 등 동의가 필요한 지역에서는 이용자가 동의 화면에서 관련 항목에 동의한 경우에만 분석을 시작합니다. 동의하기 전의 게임 이용 기록은 Google로 보내지 않고, 거부하면 버립니다. 이러한 지역에서는 광고도 이용자의 동의에 근거해 처리합니다.",
+            text: "이용 분석은 게임을 개선하려는 정당한 이익에 근거합니다. 다만 유럽 경제 지역, 영국 등 동의가 필요한 지역에서는 이용자가 동의 화면에서 관련 항목에 동의한 경우에만 분석을 시작합니다. 동의하기 전의 게임 이용 기록은 Google로 보내지 않고, 거부하면 버립니다. `광고 개인정보 설정`에서 동의를 철회하면 그때부터 분석을 중단하며, 이미 전송된 기록은 8번 항목의 보유 기간까지 남습니다. 이러한 지역에서는 광고도 이용자의 동의에 근거해 처리합니다.",
           },
           {
             type: "p",
@@ -346,7 +346,7 @@ export const jewelTeaHousePrivacy: Record<Locale, PolicyDocument> = {
           },
           {
             type: "p",
-            text: "Usage analytics relies on our legitimate interest in improving the game. Where consent is required, such as in the European Economic Area and the United Kingdom, analytics starts only if you agree to the relevant items on the consent screen. Gameplay records from before you agree are not sent to Google, and are discarded if you decline. In those regions, ads also rely on your consent.",
+            text: "Usage analytics relies on our legitimate interest in improving the game. Where consent is required, such as in the European Economic Area and the United Kingdom, analytics starts only if you agree to the relevant items on the consent screen. Gameplay records from before you agree are not sent to Google, and are discarded if you decline. If you withdraw consent under `Ad privacy choices`, analytics stops from that point, and records already sent remain for the period in section 8. In those regions, ads also rely on your consent.",
           },
           {
             type: "p",
