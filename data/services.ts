@@ -192,9 +192,13 @@ export const services: Service[] = [
     ],
     platforms: ["android", "ios"],
     category: "GameApplication",
-    status: "preparing",
+    status: "live",
+    platformStatus: { ios: "preparing" },
     accent: { light: "#B4524A", dark: "#F0A08F" },
-    links: {},
+    links: {
+      googlePlay:
+        "https://play.google.com/store/apps/details?id=com.vivaspace.jeweltea",
+    },
     image: {
       src: "/images/products/jewel-tea-house/jewel-tea-house.jpg",
       alt: "Jewel Tea House — 보석을 옮겨 그림을 완성하고 나만의 티룸을 꾸며요",
