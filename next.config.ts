@@ -11,6 +11,11 @@ const nextConfig: NextConfig = {
         destination: "/services/then/share",
         permanent: false,
       },
+      {
+        source: "/jewel-tea-house",
+        destination: "/services/jewel-tea-house/share",
+        permanent: false,
+      },
     ];
   },
 };

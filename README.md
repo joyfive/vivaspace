@@ -104,6 +104,14 @@ Available on 섹션에 버튼으로 나옵니다. 하나도 없으면 "출시 �
 `app/privacy/page.tsx`, `app/terms/page.tsx`의 `EFFECTIVE_DATE`도 실제
 시행일로 맞춰주세요.
 
+## 앱 설치 링크
+
+공유 주소 `/then`과 `/jewel-tea-house`는 각 앱의 `/services/{slug}/share`로 이동합니다.
+공유 페이지와 서비스 상세 페이지는 `data/services.ts`의 스토어 주소를 함께 사용합니다.
+공유 페이지는 Google Play 주소에 앱별 캠페인 정보를 추가합니다.
+Jewel Tea House는 Android에서 설치할 수 있습니다. iOS 공개 후에는
+`links.appStore`를 추가하고 `platformStatus.ios`의 준비 중 표시를 제거합니다.
+
 ## SEO · 공유 카드
 
 검색 결과와 공유 카드에 쓰이는 문구는 `data/company.ts`의 `seo` 한 곳에
