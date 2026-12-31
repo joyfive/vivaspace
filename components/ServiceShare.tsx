@@ -11,7 +11,12 @@ import {
   serviceShareImage,
 } from "@/data/services";
 
-type ShareProps = { slug: string; title: string; description: string };
+type ShareProps = {
+  slug: string;
+  title: string;
+  description: string;
+  image?: NonNullable<ReturnType<typeof serviceShareImage>>;
+};
 
 /* Play Console 획득 보고서에서 공유 페이지 유입을 따로 볼 수 있도록 referrer 를 붙입니다. */
 function withPlayReferrer(url: string, slug: string) {
@@ -22,9 +27,14 @@ function withPlayReferrer(url: string, slug: string) {
 const STORE_BUTTON =
   "inline-flex items-center gap-2 rounded-full bg-ink px-7 py-3.5 text-base font-medium tracking-tight text-bg transition-opacity duration-200 hover:opacity-85";
 
-export function shareMetadata({ slug, title, description }: ShareProps): Metadata {
+export function shareMetadata({
+  slug,
+  title,
+  description,
+  image: customImage,
+}: ShareProps): Metadata {
   const path = `/services/${slug}/share`;
-  const image = serviceShareImage(getService(slug)!)!;
+  const image = customImage ?? serviceShareImage(getService(slug)!)!;
   return {
     /* 공유 카드 제목이 그대로 보이도록 " | VIVASPACE" 템플릿을 쓰지 않습니다. */
     title: { absolute: title },
@@ -48,9 +58,14 @@ export function shareMetadata({ slug, title, description }: ShareProps): Metadat
   };
 }
 
-export function ServiceShare({ slug, title, description }: ShareProps) {
+export function ServiceShare({
+  slug,
+  title,
+  description,
+  image: customImage,
+}: ShareProps) {
   const service = getService(slug)!;
-  const image = serviceShareImage(service)!;
+  const image = customImage ?? serviceShareImage(service)!;
   const { appStore, googlePlay } = service.links;
   const pending = pendingPlatforms(service);
 
